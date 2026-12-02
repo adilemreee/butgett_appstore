@@ -81,7 +81,7 @@ enum InsightsEngine {
             let key = txn.category?.id.uuidString ?? "uncategorised"
             var slice = buckets[key] ?? CategorySlice(
                 id: key,
-                name: txn.category?.name ?? "Kategorisiz",
+                name: txn.category?.name ?? String(localized: "Kategorisiz"),
                 colorHex: txn.category?.colorHex ?? "7D8CA3",
                 symbol: txn.category?.symbol ?? "questionmark.circle.fill",
                 total: 0, share: 0, count: 0

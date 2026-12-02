@@ -30,11 +30,50 @@ final class WatchSyncStore: NSObject, WCSessionDelegate {
 
     func activate() {
         loadFromDisk()
+        #if DEBUG
+        // App Store screenshots: `-screenshotDemo` shows sample data without a paired phone.
+        if snapshot == nil, ProcessInfo.processInfo.arguments.contains("-screenshotDemo") {
+            snapshot = Self.demoSnapshot()
+            return
+        }
+        #endif
         guard WCSession.isSupported() else { return }
         let session = WCSession.default
         session.delegate = self
         session.activate()
     }
+
+    #if DEBUG
+    private static func demoSnapshot() -> BudgettSnapshot {
+        let code = Locale.current.currency?.identifier ?? "TRY"
+        let scale: Decimal = code == "TRY" ? 1 : Decimal(string: "0.05")!
+        func m(_ value: Decimal) -> Decimal { value * scale }
+        let day: TimeInterval = 86_400
+        var s = BudgettSnapshot.placeholder
+        s.currencyCode = code
+        s.todaySpent = m(95)
+        s.dailyAverage = m(205)
+        s.weekSpent = m(Decimal(string: "1114.99")!)
+        s.weekIncome = 0
+        s.monthSpent = m(Decimal(string: "1434.99")!)
+        s.monthIncome = m(52_000)
+        s.days = s.days.map { BudgettSnapshot.Day(date: $0.date, amount: m($0.amount)) }
+        if !s.days.isEmpty { s.days[s.days.count - 1].amount = m(95) }
+        s.budget = BudgettSnapshot.Budget(name: String(localized: "Aylık limit"), symbol: "chart.pie.fill",
+                                          colorHex: "3B5BFF", limit: m(25_000), spent: m(Decimal(string: "1434.99")!),
+                                          periodLabel: String(localized: "bu ay"), daysLeft: 23,
+                                          dailyAllowance: m(1_024))
+        s.recent = [
+            .init(title: String(localized: "Filtre kahve"), amount: m(95), isIncome: false, colorHex: "A0785A",
+                  symbol: "cup.and.saucer.fill", date: .now),
+            .init(title: String(localized: "Öğle yemeği"), amount: m(185), isIncome: false, colorHex: "FF7A3D",
+                  symbol: "fork.knife", date: .now.addingTimeInterval(-day)),
+            .init(title: String(localized: "Haftalık market"), amount: m(640), isIncome: false, colorHex: "FFA62B",
+                  symbol: "cart.fill", date: .now.addingTimeInterval(-2 * day))
+        ]
+        return s
+    }
+    #endif
 
     /// Fallback: whatever the phone delivered last time, still on disk.
     func loadFromDisk() {

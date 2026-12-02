@@ -100,11 +100,11 @@ enum Money {
         let value = (abs(amount) as NSDecimalNumber).doubleValue
         switch value {
         case 1_000_000...:
-            return String(format: "%.1fM", value / 1_000_000)
+            return value.formatted(.number.notation(.compactName).precision(.fractionLength(0...1)))
         case 10_000...:
-            return String(format: "%.0fB", value / 1_000)
+            return value.formatted(.number.notation(.compactName).precision(.fractionLength(0)))
         case 1_000...:
-            return String(format: "%.1fB", value / 1_000)
+            return value.formatted(.number.notation(.compactName).precision(.fractionLength(0...1)))
         default:
             return String(format: "%.0f", value)
         }

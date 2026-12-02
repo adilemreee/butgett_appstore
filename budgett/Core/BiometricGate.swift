@@ -23,7 +23,7 @@ final class BiometricGate {
         case .faceID: return "Face ID"
         case .touchID: return "Touch ID"
         case .opticID: return "Optic ID"
-        default: return "Parola"
+        default: return String(localized: "Parola")
         }
     }
 
@@ -31,11 +31,11 @@ final class BiometricGate {
 
     func authenticate() async {
         let context = LAContext()
-        context.localizedCancelTitle = "İptal"
+        context.localizedCancelTitle = String(localized: "İptal")
         do {
             let ok = try await context.evaluatePolicy(
                 .deviceOwnerAuthentication,
-                localizedReason: "Bütçeni açmak için kimliğini doğrula"
+                localizedReason: String(localized: "Bütçeni açmak için kimliğini doğrula")
             )
             isUnlocked = ok
             lastError = nil

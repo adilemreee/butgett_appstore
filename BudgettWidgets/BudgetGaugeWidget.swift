@@ -44,7 +44,7 @@ struct BudgetGaugeView: View {
     private var small: some View {
         if let budget = snapshot.budget {
             VStack(spacing: 0) {
-                WidgetHeader(title: budget.name, symbol: budget.symbol, tint: snapshot.budgetTint)
+                WidgetHeader(title: "\(budget.name)", symbol: budget.symbol, tint: snapshot.budgetTint)
 
                 ZStack {
                     WidgetArcGauge(progress: budget.progress, lineWidth: 11, tint: snapshot.budgetTint)

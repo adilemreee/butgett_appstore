@@ -42,9 +42,9 @@ struct CategoriesScreen: View {
     }
 
     @ViewBuilder
-    private func section(_ title: String, items: [SpendCategory]) -> some View {
+    private func section(_ title: LocalizedStringResource, items: [SpendCategory]) -> some View {
         if !items.isEmpty {
-            Section(title) {
+            Section {
                 ForEach(items) { category in
                     Button {
                         editing = category
@@ -80,6 +80,8 @@ struct CategoriesScreen: View {
                         item.sortIndex = index
                     }
                 }
+            } header: {
+                Text(title)
             }
         }
     }

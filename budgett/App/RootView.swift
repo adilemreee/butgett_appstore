@@ -75,6 +75,17 @@ struct RootView: View {
             if settings.biometricLock { await gate.authenticate() }
             await Notifier.syncDailyReminder(settings: settings)
             WidgetPublisher.publish(context: context, settings: settings)
+            #if DEBUG
+            // App Store screenshots: `-shotTab insights|plans` and `-shotEntry YES`.
+            if let tab = UserDefaults.standard.string(forKey: "shotTab"),
+               let url = URL(string: "\(BudgettLink.scheme)://open?tab=\(tab)") {
+                open(url)
+            }
+            if UserDefaults.standard.bool(forKey: "shotEntry") {
+                try? await Task.sleep(for: .seconds(1.5))
+                router.newTransaction()
+            }
+            #endif
         }
         .onChange(of: widgetFingerprint) { _, _ in
             WidgetPublisher.publish(context: context, settings: settings)

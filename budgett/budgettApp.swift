@@ -17,6 +17,15 @@ struct budgettApp: App {
 
     init() {
         container = DataStore.makeContainer(cloud: AppSettings.shared.iCloudSync)
+        #if DEBUG
+        // App Store screenshots: `-screenshotDemo` fills a fresh install with sample data.
+        if ProcessInfo.processInfo.arguments.contains("-screenshotDemo") {
+            let context = container.mainContext
+            if ((try? context.fetchCount(FetchDescriptor<Txn>())) ?? 0) == 0 {
+                DataStore.loadDemoData(context)
+            }
+        }
+        #endif
     }
 
     var body: some Scene {

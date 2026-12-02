@@ -31,7 +31,7 @@ struct SpendChartCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .firstTextBaseline) {
-                Text(selected == nil ? "Harcama akışı" : selected!.start.formatted(labelStyle))
+                Text(selected == nil ? String(localized: "Harcama akışı") : selected!.start.formatted(labelStyle))
                     .font(.system(size: 13, weight: .semibold, design: .rounded))
                     .foregroundStyle(.secondary)
                 Spacer(minLength: 8)

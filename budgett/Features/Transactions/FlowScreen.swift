@@ -91,7 +91,7 @@ struct FlowScreen: View {
                             row(txn)
                         }
                     } header: {
-                        SectionHeader(title: group.day.dayTitle(cal),
+                        SectionHeader(title: "\(group.day.dayTitle(cal))",
                                       trailing: Money.string(group.total, settings: settings, sign: .always),
                                       trailingColor: group.total >= 0 ? Palette.income : .secondary)
                     }

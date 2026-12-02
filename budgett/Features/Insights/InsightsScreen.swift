@@ -93,7 +93,9 @@ struct InsightsScreen: View {
                         .foregroundStyle(.tertiary)
                     AmountLabel(amount: stats.expense, size: 32)
                     if let trend {
-                        Label("önceki döneme göre %\(Int(abs(trend) * 100)) \(trend > 0 ? "fazla" : "az")",
+                        Label(trend > 0
+                              ? "önceki döneme göre %\(Int(abs(trend) * 100)) fazla"
+                              : "önceki döneme göre %\(Int(abs(trend) * 100)) az",
                               systemImage: trend > 0 ? "arrow.up.right" : "arrow.down.right")
                             .font(.system(size: 11.5, weight: .medium, design: .rounded))
                             .foregroundStyle(.secondary)

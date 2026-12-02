@@ -13,9 +13,9 @@ enum PlanSection: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .budgets: "Bütçeler"
-        case .goals: "Hedefler"
-        case .recurring: "Abonelikler"
+        case .budgets: String(localized: "Bütçeler")
+        case .goals: String(localized: "Hedefler")
+        case .recurring: String(localized: "Abonelikler")
         }
     }
 }

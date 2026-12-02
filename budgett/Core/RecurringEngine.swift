@@ -17,9 +17,9 @@ struct UpcomingBill: Identifiable {
 
     var relativeTitle: String {
         switch daysAway {
-        case 0: "Bugün"
-        case 1: "Yarın"
-        default: "\(daysAway) gün sonra"
+        case 0: String(localized: "Bugün")
+        case 1: String(localized: "Yarın")
+        default: String(localized: "\(daysAway) gün sonra")
         }
     }
 }

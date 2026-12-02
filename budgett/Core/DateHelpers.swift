@@ -14,21 +14,21 @@ enum Period: String, CaseIterable, Identifiable, Codable {
 
     var title: String {
         switch self {
-        case .day: "Gün"
-        case .week: "Hafta"
-        case .month: "Ay"
-        case .year: "Yıl"
-        case .all: "Tümü"
+        case .day: String(localized: "Gün")
+        case .week: String(localized: "Hafta")
+        case .month: String(localized: "Ay")
+        case .year: String(localized: "Yıl")
+        case .all: String(localized: "Tümü")
         }
     }
 
     var perLabel: String {
         switch self {
-        case .day: "bugün"
-        case .week: "bu hafta"
-        case .month: "bu ay"
-        case .year: "bu yıl"
-        case .all: "toplam"
+        case .day: String(localized: "bugün")
+        case .week: String(localized: "bu hafta")
+        case .month: String(localized: "bu ay")
+        case .year: String(localized: "bu yıl")
+        case .all: String(localized: "toplam")
         }
     }
 
@@ -61,6 +61,12 @@ struct PeriodCursor: Equatable {
     init(period: Period = .month, anchor: Date = .now) {
         self.period = period
         self.anchor = anchor
+        #if DEBUG
+        // App Store screenshots: `-shotPrevMonth YES` opens on last month's fuller demo data.
+        if UserDefaults.standard.bool(forKey: "shotPrevMonth") {
+            self.anchor = Calendar.current.date(byAdding: .month, value: -1, to: anchor) ?? anchor
+        }
+        #endif
     }
 
     func interval(_ cal: Calendar) -> DateInterval {
@@ -99,8 +105,8 @@ struct PeriodCursor: Equatable {
     func title(_ cal: Calendar) -> String {
         switch period {
         case .day:
-            if cal.isDateInToday(anchor) { return "Bugün" }
-            if cal.isDateInYesterday(anchor) { return "Dün" }
+            if cal.isDateInToday(anchor) { return String(localized: "Bugün") }
+            if cal.isDateInYesterday(anchor) { return String(localized: "Dün") }
             return anchor.formatted(.dateTime.day().month(.abbreviated).locale(.current))
         case .week:
             let range = interval(cal)
@@ -116,7 +122,7 @@ struct PeriodCursor: Equatable {
         case .year:
             return anchor.formatted(.dateTime.year())
         case .all:
-            return "Tüm zamanlar"
+            return String(localized: "Tüm zamanlar")
         }
     }
 }
@@ -125,9 +131,9 @@ extension Date {
     var startOfDay: Date { Calendar.current.startOfDay(for: self) }
 
     func dayTitle(_ cal: Calendar = .current) -> String {
-        if cal.isDateInToday(self) { return "BUGÜN" }
-        if cal.isDateInYesterday(self) { return "DÜN" }
-        if cal.isDateInTomorrow(self) { return "YARIN" }
+        if cal.isDateInToday(self) { return String(localized: "BUGÜN") }
+        if cal.isDateInYesterday(self) { return String(localized: "DÜN") }
+        if cal.isDateInTomorrow(self) { return String(localized: "YARIN") }
         let sameYear = cal.isDate(self, equalTo: .now, toGranularity: .year)
         let style: Date.FormatStyle = sameYear
             ? .dateTime.weekday(.abbreviated).day().month(.abbreviated)

@@ -78,13 +78,13 @@ struct TagChip: View {
 // MARK: - Headers
 
 struct SectionHeader: View {
-    var title: String
+    var title: LocalizedStringResource
     var trailing: String?
     var trailingColor: Color = .secondary
 
     var body: some View {
         HStack {
-            Text(title.uppercased())
+            Text(String(localized: title).uppercased())
                 .font(.system(size: 12, weight: .bold, design: .rounded))
                 .foregroundStyle(.secondary)
                 .tracking(0.6)
@@ -214,7 +214,7 @@ struct BudgetBar: View {
 // MARK: - Stat tiles
 
 struct StatTile: View {
-    var title: String
+    var title: LocalizedStringResource
     var amount: Decimal
     var symbol: String
     var isCurrency: Bool = true
@@ -252,9 +252,9 @@ struct StatTile: View {
 
 struct EmptyStateView: View {
     var symbol: String
-    var title: String
-    var message: String
-    var actionTitle: String?
+    var title: LocalizedStringResource
+    var message: LocalizedStringResource
+    var actionTitle: LocalizedStringResource?
     var action: (() -> Void)?
 
     var body: some View {
@@ -272,7 +272,7 @@ struct EmptyStateView: View {
                     .multilineTextAlignment(.center)
             }
             if let actionTitle, let action {
-                Button(actionTitle, action: action)
+                Button(action: action) { Text(actionTitle) }
                     .buttonStyle(.inkProminent)
                     .controlSize(.large)
             }

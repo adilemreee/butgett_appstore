@@ -190,7 +190,7 @@ struct BudgetDetailSheet: View {
                 }
             }
             .background(AuroraBackground(accent: settings.accent))
-            .navigationTitle(plan?.name ?? "Bütçe")
+            .navigationTitle(plan?.name ?? String(localized: "Bütçe"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Kapat") { dismiss() } }

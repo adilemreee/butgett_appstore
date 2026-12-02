@@ -11,9 +11,9 @@ import Observation
 enum KeypadStyle: String, CaseIterable, Identifiable, Codable {
     case simple, calculator
     var id: String { rawValue }
-    var title: String { self == .simple ? "Sade" : "Hesap Makinesi" }
+    var title: String { self == .simple ? String(localized: "Sade") : String(localized: "Hesap Makinesi") }
     var detail: String {
-        self == .simple ? "Sadece rakamlar, tek dokunuşta kaydet" : "Toplama, çıkarma, çarpma ve bölme"
+        self == .simple ? String(localized: "Sadece rakamlar, tek dokunuşta kaydet") : String(localized: "Toplama, çıkarma, çarpma ve bölme")
     }
 }
 
@@ -22,9 +22,9 @@ enum CurrencyPresentation: String, CaseIterable, Identifiable, Codable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .symbol: "Sembol (₺)"
-        case .code: "Kod (TRY)"
-        case .none: "Gizle"
+        case .symbol: String(localized: "Sembol (₺)")
+        case .code: String(localized: "Kod (TRY)")
+        case .none: String(localized: "Gizle")
         }
     }
 }

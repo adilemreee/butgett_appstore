@@ -40,9 +40,9 @@ enum AppearanceMode: String, CaseIterable, Identifiable, Codable {
 
     var title: String {
         switch self {
-        case .system: "Sistem"
-        case .light: "Açık"
-        case .dark: "Koyu"
+        case .system: String(localized: "Sistem")
+        case .light: String(localized: "Açık")
+        case .dark: String(localized: "Koyu")
         }
     }
 
@@ -71,7 +71,7 @@ enum ThemeAccent: String, CaseIterable, Identifiable, Codable {
     case mono
 
     var id: String { rawValue }
-    var title: String { "Tek renk" }
+    var title: String { String(localized: "Tek renk") }
     var hex: String { "111113" }
     var color: Color { .primary }
     var secondary: Color { .secondary }

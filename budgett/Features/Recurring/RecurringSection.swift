@@ -104,7 +104,7 @@ struct RecurrenceRow: View {
                 Text(rule.title)
                     .font(.system(size: 15, weight: .semibold, design: .rounded))
                 Text(rule.isPaused
-                     ? "Duraklatıldı"
+                     ? String(localized: "Duraklatıldı")
                      : "\(rule.frequency.title) · \(rule.nextDate.formatted(.dateTime.day().month(.abbreviated)))")
                     .font(.system(size: 12, weight: .medium, design: .rounded))
                     .foregroundStyle(.secondary)

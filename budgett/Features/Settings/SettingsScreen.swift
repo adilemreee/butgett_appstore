@@ -23,18 +23,18 @@ struct SettingsScreen: View {
                     summaryCard
                         .padding(.horizontal, Metrics.hPadding)
 
-                    group("Genel") {
+                    group(String(localized: "Genel")) {
                         NavigationLink {
                             AppearanceScreen()
                         } label: {
-                            settingsRow("Görünüm", value: settings.appearance.title,
+                            settingsRow(String(localized: "Görünüm"), value: settings.appearance.title,
                                         symbol: settings.appearance.symbol, chevron: true)
                         }
                         divider
                         NavigationLink {
                             CurrencyScreen()
                         } label: {
-                            settingsRow("Para birimi", value: settings.currencyCode,
+                            settingsRow(String(localized: "Para birimi"), value: settings.currencyCode,
                                         symbol: "turkishlirasign.circle", chevron: true)
                         }
                         divider
@@ -45,7 +45,7 @@ struct SettingsScreen: View {
                                 }
                             }
                         } label: {
-                            settingsRow("Haftanın ilk günü", value: weekdayName(settings.firstWeekday),
+                            settingsRow(String(localized: "Haftanın ilk günü"), value: weekdayName(settings.firstWeekday),
                                         symbol: "calendar", chevron: true)
                         }
                         divider
@@ -54,7 +54,7 @@ struct SettingsScreen: View {
                                 ForEach(KeypadStyle.allCases) { Text($0.title).tag($0) }
                             }
                         } label: {
-                            settingsRow("Tuş takımı", value: settings.keypadStyle.title,
+                            settingsRow(String(localized: "Tuş takımı"), value: settings.keypadStyle.title,
                                         symbol: "square.grid.3x3", chevron: true)
                         }
                         divider
@@ -63,54 +63,54 @@ struct SettingsScreen: View {
                                 ForEach(Period.allCases) { Text($0.title).tag($0) }
                             }
                         } label: {
-                            settingsRow("Varsayılan dönem", value: settings.defaultPeriod.title,
+                            settingsRow(String(localized: "Varsayılan dönem"), value: settings.defaultPeriod.title,
                                         symbol: "clock", chevron: true)
                         }
                     }
 
-                    group("Davranış") {
-                        toggleRow("Gelir takibi", symbol: "arrow.up.right.circle", isOn: $settings.trackIncome)
+                    group(String(localized: "Davranış")) {
+                        toggleRow(String(localized: "Gelir takibi"), symbol: "arrow.up.right.circle", isOn: $settings.trackIncome)
                         divider
-                        toggleRow("Kuruşları göster", symbol: "centsign.circle", isOn: $settings.showCents)
+                        toggleRow(String(localized: "Kuruşları göster"), symbol: "centsign.circle", isOn: $settings.showCents)
                         divider
-                        toggleRow("Yaklaşan ödemeleri listele", symbol: "calendar.badge.clock", isOn: $settings.carryUpcoming)
+                        toggleRow(String(localized: "Yaklaşan ödemeleri listele"), symbol: "calendar.badge.clock", isOn: $settings.carryUpcoming)
                         divider
-                        toggleRow("Titreşim", symbol: "iphone.radiowaves.left.and.right", isOn: $settings.hapticsEnabled)
+                        toggleRow(String(localized: "Titreşim"), symbol: "iphone.radiowaves.left.and.right", isOn: $settings.hapticsEnabled)
                         divider
-                        toggleRow("Gizli mod", symbol: "eye.slash", isOn: $settings.privacyMode)
+                        toggleRow(String(localized: "Gizli mod"), symbol: "eye.slash", isOn: $settings.privacyMode)
                         if gate.isAvailable {
                             divider
-                            toggleRow("\(gate.biometryName) kilidi", symbol: "faceid", isOn: $settings.biometricLock)
+                            toggleRow(String(localized: "\(gate.biometryName) kilidi"), symbol: "faceid", isOn: $settings.biometricLock)
                         }
                     }
 
-                    group("Veri") {
+                    group(String(localized: "Veri")) {
                         NavigationLink {
                             CategoriesScreen()
                         } label: {
-                            settingsRow("Kategoriler", value: "\(categories.count)",
+                            settingsRow(String(localized: "Kategoriler"), value: "\(categories.count)",
                                         symbol: "square.grid.2x2", chevron: true)
                         }
                         divider
                         NavigationLink {
                             WalletsScreen()
                         } label: {
-                            settingsRow("Cüzdanlar", value: "\(wallets.count)",
+                            settingsRow(String(localized: "Cüzdanlar"), value: "\(wallets.count)",
                                         symbol: "wallet.bifold", chevron: true)
                         }
                         divider
                         NavigationLink {
                             NotificationsScreen()
                         } label: {
-                            settingsRow("Bildirimler",
-                                        value: settings.dailyReminder || settings.budgetAlerts || settings.billAlerts ? "Açık" : "Kapalı",
+                            settingsRow(String(localized: "Bildirimler"),
+                                        value: settings.dailyReminder || settings.budgetAlerts || settings.billAlerts ? String(localized: "Açık") : String(localized: "Kapalı"),
                                         symbol: "bell.badge", chevron: true)
                         }
                         divider
                         NavigationLink {
                             DataScreen()
                         } label: {
-                            settingsRow("Dışa aktar & yedek", value: "\(txns.count) kayıt",
+                            settingsRow(String(localized: "Dışa aktar & yedek"), value: String(localized: "\(txns.count) kayıt"),
                                         symbol: "square.and.arrow.up", chevron: true)
                         }
                     }
@@ -183,7 +183,7 @@ struct SettingsScreen: View {
     @ViewBuilder
     private func group<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            SectionHeader(title: title)
+            SectionHeader(title: "\(title)")
                 .padding(.horizontal, 6)
             VStack(spacing: 0) { content() }
                 .padding(.vertical, 4)

@@ -163,9 +163,9 @@ struct BudgettSnapshot: Codable, Equatable {
 
         var relativeTitle: String {
             switch daysAway {
-            case 0: "Bugün"
-            case 1: "Yarın"
-            default: "\(daysAway) gün"
+            case 0: String(localized: "Bugün")
+            case 1: String(localized: "Yarın")
+            default: String(localized: "\(daysAway) gün")
             }
         }
     }
@@ -234,9 +234,9 @@ extension BudgettSnapshot {
     func compact(_ value: Decimal) -> String {
         let number = abs(decimalToDouble(value))
         switch number {
-        case 1_000_000...: return String(format: "%.1fM", number / 1_000_000)
-        case 10_000...: return String(format: "%.0fB", number / 1_000)
-        case 1_000...: return String(format: "%.1fB", number / 1_000)
+        case 1_000_000...: return number.formatted(.number.notation(.compactName).precision(.fractionLength(0...1)))
+        case 10_000...: return number.formatted(.number.notation(.compactName).precision(.fractionLength(0)))
+        case 1_000...: return number.formatted(.number.notation(.compactName).precision(.fractionLength(0...1)))
         default: return String(format: "%.0f", number)
         }
     }
@@ -263,30 +263,30 @@ extension BudgettSnapshot {
                 amount: Decimal([180, 640, 0, 320, 910, 240, 340][6 - offset]))
         }
         snapshot.categories = [
-            Slice(name: "Market", colorHex: "FFA62B", symbol: "cart.fill", amount: 2_250, share: 0.29),
-            Slice(name: "Yemek", colorHex: "FF7A3D", symbol: "fork.knife", amount: 1_890, share: 0.24),
-            Slice(name: "Ulaşım", colorHex: "0A9CE0", symbol: "bus.fill", amount: 1_380, share: 0.18),
-            Slice(name: "Eğlence", colorHex: "8B5CF6", symbol: "gamecontroller.fill", amount: 960, share: 0.12)
+            Slice(name: String(localized: "Market"), colorHex: "FFA62B", symbol: "cart.fill", amount: 2_250, share: 0.29),
+            Slice(name: String(localized: "Yemek"), colorHex: "FF7A3D", symbol: "fork.knife", amount: 1_890, share: 0.24),
+            Slice(name: String(localized: "Ulaşım"), colorHex: "0A9CE0", symbol: "bus.fill", amount: 1_380, share: 0.18),
+            Slice(name: String(localized: "Eğlence"), colorHex: "8B5CF6", symbol: "gamecontroller.fill", amount: 960, share: 0.12)
         ]
         snapshot.recent = [
-            Entry(title: "Migros", amount: 640, isIncome: false, colorHex: "FFA62B",
+            Entry(title: String(localized: "Haftalık market"), amount: 640, isIncome: false, colorHex: "FFA62B",
                   symbol: "cart.fill", date: .now.addingTimeInterval(-3_600)),
-            Entry(title: "Filtre kahve", amount: 95, isIncome: false, colorHex: "A0785A",
+            Entry(title: String(localized: "Filtre kahve"), amount: 95, isIncome: false, colorHex: "A0785A",
                   symbol: "cup.and.saucer.fill", date: .now.addingTimeInterval(-9_000)),
-            Entry(title: "Maaş", amount: 52_000, isIncome: true, colorHex: "16C47F",
+            Entry(title: String(localized: "Maaş"), amount: 52_000, isIncome: true, colorHex: "16C47F",
                   symbol: "banknote.fill", date: .now.addingTimeInterval(-86_400)),
-            Entry(title: "İstanbulkart", amount: 120, isIncome: false, colorHex: "0A9CE0",
+            Entry(title: String(localized: "Toplu taşıma"), amount: 120, isIncome: false, colorHex: "0A9CE0",
                   symbol: "bus.fill", date: .now.addingTimeInterval(-172_800))
         ]
-        snapshot.budget = Budget(name: "Aylık limit", symbol: "chart.pie.fill", colorHex: "3B5BFF",
-                                 limit: 25_000, spent: 7_865, periodLabel: "bu ay",
+        snapshot.budget = Budget(name: String(localized: "Aylık limit"), symbol: "chart.pie.fill", colorHex: "3B5BFF",
+                                 limit: 25_000, spent: 7_865, periodLabel: String(localized: "bu ay"),
                                  daysLeft: 10, dailyAllowance: 1_714)
         snapshot.bills = [
-            Bill(title: "Spotify", amount: Decimal(string: "74.99")!,
+            Bill(title: String(localized: "Müzik aboneliği"), amount: Decimal(string: "74.99")!,
                  date: .now.addingTimeInterval(4 * 86_400), colorHex: "16C47F", symbol: "music.note"),
-            Bill(title: "Netflix", amount: 229, date: .now.addingTimeInterval(9 * 86_400),
+            Bill(title: String(localized: "Dizi & film"), amount: 229, date: .now.addingTimeInterval(9 * 86_400),
                  colorHex: "FF4D5E", symbol: "film.fill"),
-            Bill(title: "Kira", amount: 18_000, date: .now.addingTimeInterval(12 * 86_400),
+            Bill(title: String(localized: "Kira"), amount: 18_000, date: .now.addingTimeInterval(12 * 86_400),
                  colorHex: "EC4899", symbol: "house.fill")
         ]
         return snapshot

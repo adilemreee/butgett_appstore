@@ -13,10 +13,10 @@ enum AppTab: Int, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .flow: "Akış"
-        case .insights: "Analiz"
-        case .plans: "Planlar"
-        case .settings: "Ayarlar"
+        case .flow: String(localized: "Akış")
+        case .insights: String(localized: "Analiz")
+        case .plans: String(localized: "Planlar")
+        case .settings: String(localized: "Ayarlar")
         }
     }
 

@@ -41,7 +41,12 @@ struct WatchHomeView: View {
         .sheet(isPresented: $showEntry) {
             QuickEntryScreen()
         }
-        .task { store.activate() }
+        .task {
+            store.activate()
+            #if DEBUG
+            if UserDefaults.standard.bool(forKey: "shotEntry") { showEntry = true }
+            #endif
+        }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { store.loadFromDisk() }
         }
@@ -54,6 +59,7 @@ private struct SummaryList: View {
     let snapshot: BudgettSnapshot
 
     var body: some View {
+        ScrollViewReader { proxy in
         ScrollView {
             VStack(spacing: 8) {
                 HeroCard(snapshot: snapshot)
@@ -66,6 +72,7 @@ private struct SummaryList: View {
 
                 if snapshot.budget != nil {
                     BudgetCard(snapshot: snapshot)
+                        .id("budget")
                 }
 
                 HStack(spacing: 8) {
@@ -81,9 +88,19 @@ private struct SummaryList: View {
 
                 if !snapshot.recent.isEmpty {
                     RecentCard(snapshot: snapshot)
+                        .id("recent")
                 }
             }
             .padding(.horizontal, 2)
+        }
+        #if DEBUG
+        .task {
+            // App Store screenshots: `-shotScroll budget|recent` jumps to a card.
+            guard let target = UserDefaults.standard.string(forKey: "shotScroll") else { return }
+            try? await Task.sleep(for: .milliseconds(600))
+            proxy.scrollTo(target, anchor: target == "recent" ? .bottom : .top)
+        }
+        #endif
         }
     }
 }
@@ -138,7 +155,7 @@ private struct BudgetCard: View {
 }
 
 private struct PeriodTile: View {
-    let title: String
+    let title: LocalizedStringResource
     let value: Decimal
     let net: Decimal?
     let snapshot: BudgettSnapshot
@@ -148,6 +165,8 @@ private struct PeriodTile: View {
             Text(title)
                 .font(.system(size: 11, weight: .semibold, design: .rounded))
                 .foregroundStyle(.secondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
             Text(snapshot.money(value))
                 .font(.system(size: 14, weight: .bold, design: .rounded))
                 .lineLimit(1)
@@ -157,6 +176,7 @@ private struct PeriodTile: View {
                     .font(.system(size: 10, weight: .medium, design: .rounded))
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
+                    .minimumScaleFactor(0.6)
             }
         }
         .watchCard()

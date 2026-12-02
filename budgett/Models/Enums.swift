@@ -15,9 +15,9 @@ enum TxnKind: String, CaseIterable, Identifiable, Codable {
 
     var title: String {
         switch self {
-        case .expense: "Gider"
-        case .income: "Gelir"
-        case .transfer: "Transfer"
+        case .expense: String(localized: "Gider")
+        case .income: String(localized: "Gelir")
+        case .transfer: String(localized: "Transfer")
         }
     }
 
@@ -54,9 +54,9 @@ enum CategoryKind: String, CaseIterable, Identifiable, Codable {
 
     var title: String {
         switch self {
-        case .expense: "Gider"
-        case .income: "Gelir"
-        case .both: "Her ikisi"
+        case .expense: String(localized: "Gider")
+        case .income: String(localized: "Gelir")
+        case .both: String(localized: "Her ikisi")
         }
     }
 
@@ -76,12 +76,12 @@ enum WalletType: String, CaseIterable, Identifiable, Codable {
 
     var title: String {
         switch self {
-        case .cash: "Nakit"
-        case .bank: "Banka"
-        case .card: "Kredi Kartı"
-        case .savings: "Birikim"
-        case .investment: "Yatırım"
-        case .other: "Diğer"
+        case .cash: String(localized: "Nakit")
+        case .bank: String(localized: "Banka")
+        case .card: String(localized: "Kredi Kartı")
+        case .savings: String(localized: "Birikim")
+        case .investment: String(localized: "Yatırım")
+        case .other: String(localized: "Diğer")
         }
     }
 
@@ -104,17 +104,17 @@ enum BudgetPeriod: String, CaseIterable, Identifiable, Codable {
 
     var title: String {
         switch self {
-        case .week: "Haftalık"
-        case .month: "Aylık"
-        case .year: "Yıllık"
+        case .week: String(localized: "Haftalık")
+        case .month: String(localized: "Aylık")
+        case .year: String(localized: "Yıllık")
         }
     }
 
     var shortTitle: String {
         switch self {
-        case .week: "bu hafta"
-        case .month: "bu ay"
-        case .year: "bu yıl"
+        case .week: String(localized: "bu hafta")
+        case .month: String(localized: "bu ay")
+        case .year: String(localized: "bu yıl")
         }
     }
 
@@ -139,12 +139,12 @@ enum RecurrenceFrequency: String, CaseIterable, Identifiable, Codable {
 
     var title: String {
         switch self {
-        case .daily: "Günlük"
-        case .weekly: "Haftalık"
-        case .biweekly: "2 Haftada bir"
-        case .monthly: "Aylık"
-        case .quarterly: "3 Ayda bir"
-        case .yearly: "Yıllık"
+        case .daily: String(localized: "Günlük")
+        case .weekly: String(localized: "Haftalık")
+        case .biweekly: String(localized: "2 Haftada bir")
+        case .monthly: String(localized: "Aylık")
+        case .quarterly: String(localized: "3 Ayda bir")
+        case .yearly: String(localized: "Yıllık")
         }
     }
 

@@ -26,8 +26,8 @@ enum Notifier {
         guard await requestAuthorization() else { return }
 
         let content = UNMutableNotificationContent()
-        content.title = "Bugünü kaydettin mi?"
-        content.body = "Harcamalarını eklemek 10 saniye sürer."
+        content.title = String(localized: "Bugünü kaydettin mi?")
+        content.body = String(localized: "Harcamalarını eklemek 10 saniye sürer.")
         content.sound = .default
 
         var comps = DateComponents()
@@ -50,8 +50,9 @@ enum Notifier {
             guard let fireDate = cal.date(byAdding: .day, value: -1, to: bill.date),
                   fireDate > .now else { continue }
             let content = UNMutableNotificationContent()
-            content.title = "Yarın: \(bill.rule.title)"
-            content.body = Money.string(bill.rule.amount, settings: settings) + " ödemesi yaklaşıyor."
+            content.title = String(localized: "Yarın: \(bill.rule.title)")
+            let amount = Money.string(bill.rule.amount, settings: settings)
+            content.body = String(localized: "\(amount) ödemesi yaklaşıyor.")
             content.sound = .default
 
             var comps = cal.dateComponents([.year, .month, .day], from: fireDate)
@@ -67,8 +68,8 @@ enum Notifier {
         guard AppSettings.shared.budgetAlerts else { return }
         guard await requestAuthorization() else { return }
         let content = UNMutableNotificationContent()
-        content.title = percent >= 100 ? "\(name) bütçesi aşıldı" : "\(name) bütçesinin %\(percent)'i bitti"
-        content.body = percent >= 100 ? "Limitin üzerindesin." : "Kalan: \(remaining)"
+        content.title = percent >= 100 ? String(localized: "\(name) bütçesi aşıldı") : String(localized: "\(name) bütçesinin %\(percent)'i bitti")
+        content.body = percent >= 100 ? String(localized: "Limitin üzerindesin.") : String(localized: "Kalan: \(remaining)")
         content.sound = .default
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 1, repeats: false)
         try? await UNUserNotificationCenter.current().add(

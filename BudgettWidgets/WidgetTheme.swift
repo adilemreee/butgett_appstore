@@ -126,7 +126,7 @@ struct WidgetGlyph: View {
 }
 
 struct WidgetHeader: View {
-    var title: String
+    var title: LocalizedStringResource
     var symbol: String
     var tint: Color
 
@@ -135,7 +135,7 @@ struct WidgetHeader: View {
             Image(systemName: symbol)
                 .font(.system(size: 10, weight: .bold))
                 .foregroundStyle(tint)
-            Text(title.uppercased())
+            Text(String(localized: title).uppercased())
                 .font(.system(size: 9.5, weight: .bold, design: .rounded))
                 .tracking(0.5)
                 .foregroundStyle(.secondary)

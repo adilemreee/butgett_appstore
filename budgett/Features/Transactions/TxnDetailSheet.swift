@@ -22,23 +22,23 @@ struct TxnDetailSheet: View {
                     header
 
                     VStack(spacing: 0) {
-                        detailRow("Kategori", value: txn.category?.name ?? "Kategorisiz",
+                        detailRow(String(localized: "Kategori"), value: txn.category?.name ?? String(localized: "Kategorisiz"),
                                   symbol: txn.glyph, tint: txn.accentColor)
                         if let wallet = txn.wallet {
                             Divider().padding(.leading, 52)
-                            detailRow("Cüzdan", value: wallet.name, symbol: wallet.symbol, tint: wallet.color)
+                            detailRow(String(localized: "Cüzdan"), value: wallet.name, symbol: wallet.symbol, tint: wallet.color)
                         }
                         Divider().padding(.leading, 52)
-                        detailRow("Tarih", value: txn.date.formatted(date: .complete, time: .shortened),
+                        detailRow(String(localized: "Tarih"), value: txn.date.formatted(date: .complete, time: .shortened),
                                   symbol: "calendar", tint: .secondary)
                         if txn.recurrenceID != nil {
                             Divider().padding(.leading, 52)
-                            detailRow("Kaynak", value: "Otomatik tekrar",
+                            detailRow(String(localized: "Kaynak"), value: String(localized: "Otomatik tekrar"),
                                       symbol: "arrow.trianglehead.2.clockwise.rotate.90", tint: Palette.transfer)
                         }
                         if txn.isExcluded {
                             Divider().padding(.leading, 52)
-                            detailRow("Durum", value: "Analiz dışı", symbol: "eye.slash", tint: Palette.warning)
+                            detailRow(String(localized: "Durum"), value: String(localized: "Analiz dışı"), symbol: "eye.slash", tint: Palette.warning)
                         }
                     }
                     .padding(.vertical, 4)

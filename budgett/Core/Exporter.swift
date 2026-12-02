@@ -12,7 +12,7 @@ import SwiftData
 enum Exporter {
 
     static func csv(_ txns: [Txn], settings: AppSettings) -> String {
-        var lines = ["Tarih,Saat,Tür,Başlık,Kategori,Cüzdan,Tutar,Para Birimi,Etiketler,Not"]
+        var lines = [String(localized: "Tarih,Saat,Tür,Başlık,Kategori,Cüzdan,Tutar,Para Birimi,Etiketler,Not")]
         let sorted = txns.sorted { $0.date > $1.date }
         for txn in sorted {
             let fields = [

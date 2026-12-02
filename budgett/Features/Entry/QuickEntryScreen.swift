@@ -209,14 +209,14 @@ struct QuickEntryScreen: View {
                             Button(item.name) { wallet = item }
                         }
                     } label: {
-                        pillLabel(symbol: "arrow.up.forward", text: wallet?.name ?? "Kaynak", tint: wallet?.color)
+                        pillLabel(symbol: "arrow.up.forward", text: wallet?.name ?? String(localized: "Kaynak"), tint: wallet?.color)
                     }
                     Menu {
                         ForEach(wallets.filter { $0.id != wallet?.id }) { item in
                             Button(item.name) { toWallet = item }
                         }
                     } label: {
-                        pillLabel(symbol: "arrow.down.forward", text: toWallet?.name ?? "Hedef", tint: toWallet?.color)
+                        pillLabel(symbol: "arrow.down.forward", text: toWallet?.name ?? String(localized: "Hedef"), tint: toWallet?.color)
                     }
                 } else if !wallets.isEmpty {
                     Menu {
@@ -228,7 +228,7 @@ struct QuickEntryScreen: View {
                         }
                     } label: {
                         pillLabel(symbol: wallet?.symbol ?? "wallet.bifold",
-                                  text: wallet?.name ?? "Cüzdan",
+                                  text: wallet?.name ?? String(localized: "Cüzdan"),
                                   tint: wallet?.color)
                     }
                 }
@@ -254,7 +254,7 @@ struct QuickEntryScreen: View {
                     HStack(spacing: 6) {
                         Image(systemName: category?.symbol ?? "square.grid.2x2")
                             .font(.system(size: 12, weight: .bold))
-                        Text(category?.name ?? "Kategori")
+                        Text(category?.name ?? String(localized: "Kategori"))
                             .font(.system(size: 13.5, weight: .semibold, design: .rounded))
                     }
                     .padding(.horizontal, 12)
@@ -303,8 +303,8 @@ struct QuickEntryScreen: View {
 
     private var dateLabel: String {
         let cal = settings.calendar
-        if cal.isDateInToday(date) { return "Bugün, \(date.timeTitle)" }
-        if cal.isDateInYesterday(date) { return "Dün, \(date.timeTitle)" }
+        if cal.isDateInToday(date) { return String(localized: "Bugün, \(date.timeTitle)") }
+        if cal.isDateInYesterday(date) { return String(localized: "Dün, \(date.timeTitle)") }
         return date.formatted(.dateTime.day().month(.abbreviated).hour().minute())
     }
 
@@ -515,7 +515,7 @@ struct DatePickerSheet: View {
         .presentationDetents([.height(520)])
     }
 
-    private func quick(_ title: String, date value: Date) -> some View {
+    private func quick(_ title: LocalizedStringResource, date value: Date) -> some View {
         Button {
             date = value
             Haptics.selection()

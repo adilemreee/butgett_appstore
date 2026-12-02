@@ -69,9 +69,9 @@ struct QuickEntryScreen: View {
         .onAppear { phase = .idle }
     }
 
-    private func kindChip(_ title: String, icon: String, selected: Bool, action: @escaping () -> Void) -> some View {
+    private func kindChip(_ title: LocalizedStringResource, icon: String, selected: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Label(title, systemImage: icon)
+            Label { Text(title) } icon: { Image(systemName: icon) }
                 .font(.system(size: 13, weight: .semibold, design: .rounded))
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 7)
